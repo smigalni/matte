@@ -1,0 +1,39 @@
+name: Shared exercise schema
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-exercises:
+    name: Validate exercise metadata against MathPlatform schema
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the subject repository
+        uses: actions/checkout@v4
+
+      - name: Check out the shared schema and validator
+        uses: actions/checkout@v4
+        with:
+          repository: smigalni/math-platform
+          ref: feature/central-exercise-bank
+          path: .math-platform
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validator dependencies
+        run: python -m pip install -r .math-platform/tools/exercises/requirements.txt
+
+      - name: Validate R1 exercise records
+        run: >-
+          python .math-platform/tools/exercises/validate_exercises.py
+          --repo-root .
+          --schema .math-platform/schemas/exercise.schema.json
+          --pattern "exercises/r1/chapter-*/*.md"
