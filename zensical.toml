@@ -6,15 +6,20 @@ site_url = "https://smigalni.github.io/matte/"
 docs_dir = "docs"
 extra_css = [
   "stylesheets/extra.css",
+  "stylesheets/r1-exercise-poc.css",
 ]
 extra_javascript = [
   "javascripts/mathjax.js",
   "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
   "javascripts/math-graphs.js",
+  "https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js",
+  "https://cdn.jsdelivr.net/npm/marked/marked.min.js",
+  "javascripts/r1-exercise-poc.js",
 ]
 
 nav = [
   { "Hjem" = "index.md" },
+  { "R1 – Oppgavebank POC" = "r1/oppgavebank-poc.md" },
   { "R1" = [
     { "Kapittel 2 – Grenseverdier og kontinuitet" = [
       { "Kapitteloversikt – Dette skal du lære" = "r1/grenseverdier/index.md" },
